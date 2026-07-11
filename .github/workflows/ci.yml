@@ -1,0 +1,41 @@
+# LucidBridge CI — core purity + pytest on the interpreters UE embeds:
+# UE 5.3 ships Python 3.9.7; UE 5.5+ ships 3.11.
+name: lucid-bridge CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+jobs:
+  core-purity:
+    name: core/ has no unreal imports
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Grep for unreal imports in core
+        run: |
+          if grep -rn "import unreal" LucidBridge/Content/Python/lucid_bridge/core/; then
+            echo "ERROR: lucid_bridge/core must stay editor-free (pytest runs without UE)."
+            exit 1
+          fi
+          echo "core/ is pure."
+
+  test:
+    name: pytest (py${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.9', '3.11']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install test tooling
+        run: pip install pytest ruff
+      - name: Lint
+        run: ruff check LucidBridge/Content/Python tests
+      - name: Test
+        run: pytest

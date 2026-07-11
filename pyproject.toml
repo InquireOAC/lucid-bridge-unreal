@@ -1,0 +1,16 @@
+# Tooling config only — the plugin itself has ZERO pip dependencies (UE's
+# embedded Python has no pip guarantee).
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py39"
+extend-exclude = ["fixtures"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+# ue/ modules import unreal lazily inside functions where needed.
+ignore = ["E402"]

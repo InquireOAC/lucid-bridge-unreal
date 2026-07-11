@@ -1,0 +1,22 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1.0",
+  "FriendlyName": "Lucid Bridge",
+  "Description": "Import Lucid Engine .lucidbundle game exports: rigged cast, worlds, map markup, and game-mode template scaffolding, with stable Lucid IDs for re-sync. Content-only plugin (Python) — no compiling required.",
+  "Category": "Lucid Engine",
+  "CreatedBy": "Lucid Engine",
+  "CreatedByURL": "https://lucidengine.dev",
+  "DocsURL": "https://github.com/InquireOAC/lucid-bridge-unreal",
+  "SupportURL": "https://inquireoac.com/support",
+  "EngineVersion": "5.8.0",
+  "CanContainContent": true,
+  "IsBetaVersion": true,
+  "Installed": true,
+  "Plugins": [
+    {
+      "Name": "PythonScriptPlugin",
+      "Enabled": true
+    }
+  ]
+}
